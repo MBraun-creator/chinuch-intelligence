@@ -51,9 +51,9 @@ footer a{color:var(--navy);text-underline-offset:3px}
 <h3>The Battle of Torah</h3>
 <p class="description">A team-based classroom review game. Students answer questions to attack, repair and defend their castles. Use your own question banks and student rosters, or try the built-in demo.</p>
 <div class="actions">
-<a class="button primary" href="https://mbraun-creator.github.io/battle-of-torah/" target="_blank" rel="noopener">Launch Game</a>
+<a class="button primary" href="https://mbraun-creator.github.io/battle-of-torah/" target="_blank" rel="noopener" onclick="window.chinuchHubEvent?.('battle-of-torah-launch')">Launch Game</a>
 <button type="button" class="button" id="offline-download">Download Offline</button>
-<a class="button" href="https://mbraun-creator.github.io/battle-of-torah/#watch-tutorial" target="_blank" rel="noopener" title="Open the game and select Watch Tutorial">Tutorial in Game</a>
+<a class="button" href="https://mbraun-creator.github.io/battle-of-torah/#watch-tutorial" target="_blank" rel="noopener" title="Open the game and select Watch Tutorial" onclick="window.chinuchHubEvent?.('battle-of-torah-tutorial')">Tutorial in Game</a>
 </div>
 <p id="download-status" role="status" aria-live="polite" hidden></p>
 <p class="version">V72 · December 22, 2026</p>
@@ -61,8 +61,48 @@ footer a{color:var(--navy);text-underline-offset:3px}
 </article>
 </section>
 </div></main>
-<footer><div class="wrap footer-inner"><span>Free for Mechanchim. No registration required.</span><a href="mailto:mbraun.yda@gmail.com">Contact</a></div></footer>
+<footer><div class="wrap footer-inner"><span>Free for Mechanchim. No registration required. Anonymous usage statistics only.</span><a href="mailto:mbraun.yda@gmail.com">Contact</a></div></footer>
 
+<script>
+/* Anonymous hub usage only. Never includes classroom data or URL queries. */
+(() => {
+  const allowed = location.protocol === 'https:' &&
+    location.hostname === 'mbraun-creator.github.io' &&
+    /^\/chinuch-intelligence\/(?:index\.html)?$/.test(location.pathname);
+  const events = {
+    'battle-of-torah-launch': 'Battle of Torah — Launch',
+    'battle-of-torah-offline-download': 'Battle of Torah — Offline download ready',
+    'battle-of-torah-tutorial': 'Battle of Torah — Tutorial link'
+  };
+  let ready = false;
+  const pending = [];
+  window.chinuchHubEvent = name => {
+    if (!allowed || !Object.hasOwn(events, name)) return;
+    const event = {path:name,title:events[name],event:true,no_session:true,referrer:''};
+    try {
+      if (ready) window.goatcounter.count(event);
+      else if (pending.length < 30) pending.push(event);
+    } catch (_) { /* analytics must never disrupt the hub */ }
+  };
+  if (!allowed) return;
+  window.goatcounter = {no_onload:true,no_events:true,referrer:''};
+  const script = document.createElement('script');
+  script.async = true;
+  script.src = 'https://gc.zgo.at/count.js';
+  script.referrerPolicy = 'no-referrer';
+  script.setAttribute('data-goatcounter','https://chinuchintelligence.goatcounter.com/count');
+  script.onload = () => {
+    try {
+      if (typeof window.goatcounter?.count !== 'function') return;
+      ready = true;
+      window.goatcounter.count({path:'/chinuch-intelligence/',title:'CHINUCH Intelligence homepage',referrer:''});
+      for (const event of pending.splice(0)) window.goatcounter.count(event);
+    } catch (_) {}
+  };
+  script.onerror = () => { pending.length = 0; };
+  document.head.appendChild(script);
+})();
+</script>
 <script>
 const gameUrl = 'https://mbraun-creator.github.io/battle-of-torah/';
 const downloadButton = document.getElementById('offline-download');
@@ -94,6 +134,7 @@ downloadButton.addEventListener('click', async () => {
     link.remove();
     setTimeout(() => URL.revokeObjectURL(url), 60000);
     downloadStatus.textContent = 'Download ready: ' + filename;
+    window.chinuchHubEvent?.('battle-of-torah-offline-download');
   } catch (error) {
     downloadStatus.textContent = 'Could not download the game. Check your internet connection and try again.';
   } finally {
