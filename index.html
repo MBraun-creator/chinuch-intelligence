@@ -60,6 +60,21 @@ footer a{color:var(--navy);text-underline-offset:3px}
 </div>
 </article>
 </section>
+<section aria-labelledby="learning-heading" style="margin-top:25px">
+<h2 class="section-heading" id="learning-heading">Learning Tools</h2>
+<article class="resource">
+<div class="preview"><img alt="Rainforest artwork from Roots of Knowledge" src="https://mbraun-creator.github.io/roots-of-knowledge/Rainforest/canopy.webp" width="1672" height="941" loading="lazy"></div>
+<div class="detail">
+<h3>Roots of Knowledge</h3>
+<p class="description">Shoresh Mastery — daily vocabulary challenges that help each student grow a tree as they master words. Use the optional Bereishis curriculum or import your own vocabulary.</p>
+<div class="actions">
+<a class="button primary" href="https://mbraun-creator.github.io/roots-of-knowledge/" target="_blank" rel="noopener" onclick="window.chinuchHubEvent?.('roots-of-knowledge-launch')">Launch App</a>
+<a class="button" href="https://mbraun-creator.github.io/roots-of-knowledge/Shoresh_Mastery_V1.28.zip" download="Shoresh_Mastery_V1.28.zip" onclick="window.chinuchHubEvent?.('roots-of-knowledge-offline-download')">Download Offline</a>
+</div>
+<p class="version">V1.28 · December 24, 2026</p>
+</div>
+</article>
+</section>
 </div></main>
 <footer><div class="wrap footer-inner"><span>Free for Mechanchim. No registration required. Anonymous usage statistics only.</span><a href="mailto:mbraun.yda@gmail.com">Contact</a></div></footer>
 
@@ -72,7 +87,9 @@ footer a{color:var(--navy);text-underline-offset:3px}
   const events = {
     'battle-of-torah-launch': 'Battle of Torah — Launch',
     'battle-of-torah-offline-download': 'Battle of Torah — Offline download ready',
-    'battle-of-torah-tutorial': 'Battle of Torah — Tutorial link'
+    'battle-of-torah-tutorial': 'Battle of Torah — Tutorial link',
+    'roots-of-knowledge-launch': 'Roots of Knowledge — Launch',
+    'roots-of-knowledge-offline-download': 'Roots of Knowledge — Offline download'
   };
   let ready = false;
   const pending = [];
