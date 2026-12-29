@@ -1,0 +1,37 @@
+/* Four-step visual quick starts; full guides keep their own styles. */
+.quick-grid{min-height:100svh;display:flex;flex-direction:column}
+.quick-grid .wrap{width:100%;max-width:1760px;padding:0 clamp(12px,2vw,28px)}
+.quick-grid header{padding:7px 0;flex:none}
+.quick-grid header .wrap{justify-content:space-between;gap:8px;flex-wrap:nowrap}
+.quick-grid .menu-button{background:#243246;color:var(--text);min-height:34px;padding:6px 12px}
+.quick-grid main{padding:12px 0 8px;flex:1;min-height:0}
+.quick-grid main>.wrap{display:flex;flex-direction:column;gap:10px}
+.guide-intro{display:flex;justify-content:space-between;align-items:center;gap:10px;flex-wrap:wrap;flex:none}
+.guide-intro h1{font-size:clamp(22px,2.25vw,32px);letter-spacing:-.7px;margin:0 0 2px}
+.guide-intro .lead{font-size:14px;margin:0}
+.guide-intro .actions{flex:none}
+.guide-intro .button{min-height:34px;padding:6px 11px;font-size:13px}
+.screen-guide{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:12px;min-height:0}
+.screen-card{display:grid;grid-template-columns:minmax(0,1.95fr) minmax(0,1fr);min-width:0;min-height:0;align-items:stretch;background:var(--panel);border:1px solid var(--line);border-radius:10px;overflow:hidden}
+.screen-figure{background:#0b121b;padding:9px;min-width:0;min-height:0;display:grid;place-items:center;container-type:inline-size}
+.screen-figure a{display:block;position:relative;width:100%;aspect-ratio:var(--ratio);color:#151c26;line-height:0}
+.screen-figure img{width:100%;height:100%;display:block;border-radius:4px}
+.focus-ring{position:absolute;border:2px solid #ffcf65;border-radius:4px;box-shadow:0 0 0 1px #17202d;pointer-events:none}
+.focus-ring b{position:absolute;top:-9px;left:-9px;width:19px;height:19px;border-radius:50%;background:#ffcf65;color:#151c26;text-align:center;line-height:19px;font-size:11px;font-weight:800}
+.screen-copy{align-self:center;padding:clamp(9px,1.1vw,17px);min-width:0}
+.screen-copy h2{display:flex;align-items:flex-start;gap:7px;font-size:clamp(15px,1.35vw,21px);line-height:1.15;margin:0 0 8px;letter-spacing:-.15px}
+.step-no{display:grid;place-items:center;min-width:21px;height:21px;padding:0 3px;border-radius:50%;background:var(--gold);color:#17202d;font-size:13px;font-weight:800;flex-shrink:0}
+.screen-copy p{font-size:clamp(12px,1.12vw,16px);line-height:1.38;color:var(--muted);margin:0}
+.screen-copy strong{color:var(--text)}
+.guide-note{font-size:12px;line-height:1.35;color:var(--muted);text-align:center;margin:0;flex:none}
+.guide-note span{white-space:nowrap}
+@media(min-width:900px) and (min-height:600px){
+.quick-grid{height:100svh}
+.quick-grid main>.wrap{height:100%}
+.screen-guide{grid-template-rows:repeat(2,minmax(0,1fr));flex:1}
+.screen-figure{container-type:size}
+.screen-figure a{width:min(100cqw,calc(100cqh * var(--ratio)))}
+}
+@media(min-width:900px) and (max-height:650px){.guide-intro .lead{display:none}.quick-grid main{padding:8px 0 6px}.quick-grid main>.wrap{gap:7px}.screen-guide{gap:8px}.guide-note{font-size:11px}}
+@media(max-width:899px){.screen-guide{grid-template-columns:1fr}.screen-card{grid-template-columns:minmax(0,1.5fr) minmax(0,1fr)}.screen-copy p{font-size:15px}.screen-copy h2{font-size:19px}}
+@media(max-width:520px){.screen-card{grid-template-columns:1fr}.screen-copy{padding:14px}.screen-figure{padding:7px}.guide-intro .actions{flex-wrap:wrap}.guide-note span{white-space:normal}}
