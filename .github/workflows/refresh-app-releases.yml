@@ -1,0 +1,36 @@
+name: Refresh approved app releases
+on:
+  schedule:
+    - cron: '20 10 * * *'
+  workflow_dispatch:
+permissions:
+  contents: write
+concurrency:
+  group: refresh-approved-app-releases
+  cancel-in-progress: false
+jobs:
+  refresh:
+    if: github.ref == 'refs/heads/main'
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - name: Check public stable main branches
+        shell: bash
+        run: |
+          set -euo pipefail
+          {
+            for repo in battle-of-torah roots-of-knowledge; do
+              sha="$(git ls-remote --exit-code "https://github.com/MBraun-creator/$repo.git" refs/heads/main | cut -f1)"
+              [[ "$sha" =~ ^[0-9a-f]{40}$ ]]
+              printf '%s %s\n' "$repo" "$sha"
+            done
+          } > upstream-releases.txt
+          if git diff --quiet -- upstream-releases.txt && git ls-files --error-unmatch upstream-releases.txt >/dev/null 2>&1; then
+            echo "Approved sources unchanged; no deployment needed."
+            exit 0
+          fi
+          git config user.name "github-actions[bot]"
+          git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
+          git add upstream-releases.txt
+          git commit -m "Refresh public app source revisions"
+          git push origin HEAD:main
